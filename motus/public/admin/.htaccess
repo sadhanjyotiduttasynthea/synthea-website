@@ -1,0 +1,6 @@
+# MOTUS admin: never cached or indexed
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+  Header always set Cache-Control "no-store"
+</IfModule>
+DirectoryIndex index.php

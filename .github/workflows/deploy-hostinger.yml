@@ -25,6 +25,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            motus/package-lock.json
 
       - run: npm ci
       - run: npm run lint
@@ -32,12 +35,34 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://syntheatech.com
 
+      # MOTUS by Synthea (motus.syntheatech.com) — separate app in motus/,
+      # published into the same branch under motus/ (the subdomain's folder).
+      - name: Build MOTUS
+        working-directory: motus
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://motus.syntheatech.com
+      - name: Add MOTUS to the export
+        run: |
+          rm -rf out/motus
+          cp -r motus/out out/motus
+          rm -f out/motus/api/motus-config.php
+
       - name: Check the export
         run: |
           test -f out/index.html
           test -f out/.htaccess
           test -f out/api/contact.php
           test ! -f out/api/contact-config.php
+          test -f out/motus/index.html
+          test -f out/motus/en/index.html
+          test -f out/motus/api/preorder.php
+          test -f out/motus/admin/index.php
+          test -f out/motus/.htaccess
+          test ! -f out/motus/api/motus-config.php
 
       - name: Publish to hostinger-deploy branch
         uses: peaceiris/actions-gh-pages@v4
