@@ -65,6 +65,13 @@ export function SiteFooter() {
           >
             Start a Project ↗
           </Link>
+          <a
+            href="https://motus.syntheatech.com/"
+            className="mt-6 block text-sm text-metal hover:text-white"
+          >
+            <span className="block text-xs uppercase tracking-[0.2em] text-white/60">Our portable brand</span>
+            <span className="mt-1 inline-flex min-h-9 items-center gap-1 text-white">MOTUS by Synthea ↗</span>
+          </a>
         </div>
       </div>
 

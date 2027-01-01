@@ -194,6 +194,11 @@ darker `#6B7280`) and small red text on dark backgrounds uses `#FF5A6E`, to meet
 See `src/i18n/config.ts`: add `"fr"`, create French content modules mirroring `src/content/*`,
 move routes under `src/app/[lang]/`, and add `hreflang` alternates in `src/lib/seo.ts`.
 
+## MOTUS by Synthea
+
+The MOTUS brand website (motus.syntheatech.com) lives in [`motus/`](motus) and is deployed together with this
+site. See **[docs/MOTUS.md](docs/MOTUS.md)**.
+
 ## Deployment
 
 Push/merge to `main` → GitHub Action builds `out/` → branch `hostinger-deploy` → Hostinger Git

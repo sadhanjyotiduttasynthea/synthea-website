@@ -1,0 +1,40 @@
+{
+  "name": "motus-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3400",
+    "build": "next build",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "preview": "php -S 127.0.0.1:8090 -t out",
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "prebuild": "node scripts/gen-countries.mjs",
+    "predev": "node scripts/gen-countries.mjs",
+    "postbuild": "node -e \"require('fs').copyFileSync('static-pages/404.html','out/404.html')\""
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.3",
+    "@fontsource-variable/jetbrains-mono": "^6.0.3",
+    "@fontsource-variable/manrope": "^6.0.1",
+    "lucide-react": "^1.98.0",
+    "motion": "^12.43.0",
+    "next": "^16.5.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4.3.5",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
